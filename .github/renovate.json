@@ -2,7 +2,6 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>yegor-usoltsev/renovate-config",
-    ":automergeAll",
     ":reviewer(yegor-usoltsev)"
   ],
   "customManagers": [
