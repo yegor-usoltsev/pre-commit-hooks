@@ -2,4 +2,4 @@
 // the tools themselves come from each hook's additional_dependencies.
 module github.com/yegor-usoltsev/pre-commit-hooks
 
-go 1.24
+go 1.27.5
