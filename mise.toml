@@ -1,0 +1,12 @@
+[tools]
+uv = "latest"
+# Installs the Git hook on every `mise install` and avoids running the global prek hook twice.
+prek = { version = "latest", postinstall = { run = "prek install && git config hook.prek.enabled false", when = "always" } }
+
+[tasks.check]
+description = "Run everything CI runs"
+run = [
+  "prek run --all-files",
+  "tests/run.sh",
+  "prek try-repo . --all-files actionlint zizmor check-renovate shellcheck shfmt",
+]

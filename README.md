@@ -10,7 +10,7 @@ Shared [pre-commit](https://pre-commit.com) hooks for linting shell scripts, Doc
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/yegor-usoltsev/pre-commit-hooks
-    rev: v1.0.0
+    rev: v1.0.8
     hooks:
       - id: gitleaks
       - id: shellcheck
@@ -42,9 +42,7 @@ The exact tool versions are in [`.pre-commit-hooks.yaml`](.pre-commit-hooks.yaml
    prek run --all-files
    ```
 
-The `golang` hooks build with the Go version pinned in their `language_version`, which prek and pre-commit download when the local Go differs. The `python` hooks install prebuilt wheels.
-
-The `golangci-lint` hook automatically selects the Go patch version required by the module. A newer Go language version still requires a compatible golangci-lint version.
+prek and pre-commit download the Go version that the Go hooks need. The `golangci-lint` hook also loads the Go patch version that your module asks for; a newer minor version needs a golangci-lint that supports it.
 
 Override `args`, `files` or `exclude` per hook in your config like for any other hook. zizmor reads `.github/zizmor.yml`; to allow version tags such as `actions/checkout@v7` instead of commit hashes, add:
 
@@ -58,7 +56,7 @@ rules:
 
 ## Updates
 
-Renovate updates the tool versions here and merges them when CI passes; every merge to `main` is tagged with the next patch version. To follow those tags, enable Renovate's [pre-commit manager](https://docs.renovatebot.com/modules/manager/pre-commit/) in your repository with the `:enablePreCommit` preset, or run `prek update` (`pre-commit autoupdate`).
+Renovate proposes new tool versions here, and every merge to `main` is tagged with the next patch version. To follow those tags, enable Renovate's [pre-commit manager](https://docs.renovatebot.com/modules/manager/pre-commit/) in your repository with the `:enablePreCommit` preset, or run `prek update` (`pre-commit autoupdate`).
 
 ## License
 
