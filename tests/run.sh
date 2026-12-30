@@ -27,7 +27,7 @@ if command -v uvx >/dev/null; then pre_commit=(uvx pre-commit); fi
 # A module may need a newer Go patch version than the one that built golangci-lint.
 # Version .99 never exists, so the attempt to download it shows that the hook allows this.
 newer=$(sed -n 's/^  language_version: \(1\.[0-9]*\)\..*/\1.99/p' "$repo/.pre-commit-hooks.yaml" | tail -1)
-sed -i "s/^go .*/go $newer/" go.mod
+sed -i.old "s/^go .*/go $newer/" go.mod
 git add go.mod
 prek try-repo "$repo" --all-files golangci-lint >"$fixture/.git/output" || true
 if ! grep -q "download go$newer" "$fixture/.git/output"; then
