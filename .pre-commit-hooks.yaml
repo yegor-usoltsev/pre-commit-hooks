@@ -29,7 +29,7 @@
   description: Lint Dockerfiles (https://github.com/hadolint/hadolint)
   entry: hadolint --failure-threshold=error
   language: python
-  additional_dependencies: [hadolint-py==2.17.0.0]
+  additional_dependencies: [hadolint-py==2.18.0.0]
   types: [dockerfile]
 - id: actionlint
   name: actionlint
