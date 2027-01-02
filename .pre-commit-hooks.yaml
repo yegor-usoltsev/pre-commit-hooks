@@ -13,7 +13,7 @@
   description: Lint shell scripts (https://www.shellcheck.net)
   entry: shellcheck
   language: python
-  additional_dependencies: [shellcheck-py==0.11.0.1]
+  additional_dependencies: [shellcheck-py==0.12.0.1]
   types: [shell]
 - id: shfmt
   name: shfmt
@@ -29,7 +29,7 @@
   description: Lint Dockerfiles (https://github.com/hadolint/hadolint)
   entry: hadolint --failure-threshold=error
   language: python
-  additional_dependencies: [hadolint-py==2.14.0.1]
+  additional_dependencies: [hadolint-py==2.17.0.0]
   types: [dockerfile]
 - id: actionlint
   name: actionlint
@@ -44,7 +44,7 @@
   description: Audit GitHub Actions security (https://docs.zizmor.sh)
   entry: zizmor --offline
   language: python
-  additional_dependencies: [zizmor==1.33.1]
+  additional_dependencies: [zizmor==1.34.0]
   files: ^\.github/(workflows/.*\.ya?ml|actions/.*/action\.ya?ml)$
 - id: check-renovate
   name: check-renovate
